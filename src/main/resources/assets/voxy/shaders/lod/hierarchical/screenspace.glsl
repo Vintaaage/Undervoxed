@@ -73,6 +73,18 @@ void setupScreenspace(in UnpackedNode node) {
         return;
     }
 
+    float boxSize = float(32 << node.lodLevel);
+    
+    if (
+        all(lessThanEqual(basePos, vec3(0.0f))) &&
+        all(greaterThanEqual(basePos + vec3(boxSize), vec3(0.0f)))
+    ) {
+        _minBB = vec3(0.0f);
+        _maxBB = vec3(1.0f);
+        _screenSize = 1e30f;
+        return;
+    }
+
     //TODO: CHECK THIS IS AT ALL RIGHT
     vec4 P000 = MVP * vec4(basePos, 1);
     mat3x4 Axis = mat3x4(MVP)*float(32<<node.lodLevel);
